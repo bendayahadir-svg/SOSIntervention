@@ -105,7 +105,7 @@ public class DetailActivity extends AppCompatActivity {
                 + "Je souhaite obtenir un devis pour une intervention de "
                 + specialite + " avec " + nom + ".\n\n"
                 + "Cordialement,\n"
-                + "Prenom NOM";   // Remplacer par votre nom et prenom complets, rien apres
+                + "GHAZOUANI BALKIS";
 
         Intent intent = new Intent(Intent.ACTION_SENDTO);
         intent.setData(Uri.parse("mailto:"));
@@ -115,7 +115,7 @@ public class DetailActivity extends AppCompatActivity {
         lancer(intent, "Aucune application de messagerie disponible pour envoyer la demande");
     }
 
-    // Verifie qu'une application compatible existe avant de lancer l'intent
+
     private void lancer(Intent intent, String messageErreur) {
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);

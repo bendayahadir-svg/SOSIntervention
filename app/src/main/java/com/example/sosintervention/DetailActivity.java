@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class DetailActivity extends AppCompatActivity {
 
-    // Cles envoyees par MainActivity (remplacer XX par les initiales du groupe)
+    // 1. el mafeti7 eli jeyin men MainActivity (lezem yabdew bel initiales HB_)
     private static final String KEY_NOM = "HB_EXPERT_NOM";
     private static final String KEY_SPECIALITE = "HB_EXPERT_SPECIALITE";
     private static final String KEY_TARIF = "HB_EXPERT_TARIF";
@@ -25,6 +25,7 @@ public class DetailActivity extends AppCompatActivity {
     private static final String KEY_POSITION = "HB_POSITION";
     private static final String KEY_TOTAL = "HB_TOTAL";
 
+    // 2. les variables eli n5abbiw fihom ma3loumet  bech nesta3mlouhom fil 3 boutons
     private String nom;
     private String specialite;
     private String telephone;
@@ -37,7 +38,7 @@ public class DetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
-        // 1. Recuperation des vues
+        // 3. njibou les vues men layout activity_detail.xml
         ImageView imgIcone = findViewById(R.id.imgIcone);
         TextView tvNom = findViewById(R.id.tvNom);
         TextView tvSpecialite = findViewById(R.id.tvSpecialite);
@@ -51,7 +52,7 @@ public class DetailActivity extends AppCompatActivity {
         Button btnLocaliser = findViewById(R.id.btnLocaliser);
         Button btnDevis = findViewById(R.id.btnDevis);
 
-        // 2. Lecture des donnees envoyees par MainActivity
+        // 4. na9raw el ma3loumet eli ba3thethom MainActivity bel Intent
         Intent intent = getIntent();
         nom = intent.getStringExtra(KEY_NOM);
         specialite = intent.getStringExtra(KEY_SPECIALITE);
@@ -65,7 +66,7 @@ public class DetailActivity extends AppCompatActivity {
         int position = intent.getIntExtra(KEY_POSITION, 1);
         int total = intent.getIntExtra(KEY_TOTAL, 0);
 
-        // 3. Affichage du profil (la position commence deja a 1)
+        // 5. n7ottou ma3loumet lkhabir fil ecran m3a tartibou fil lista
         if (icone != 0) {
             imgIcone.setImageResource(icone);
         }
@@ -78,19 +79,19 @@ public class DetailActivity extends AppCompatActivity {
         tvPosition.setText("Position : " + latitude + ", " + longitude);
         tvDispo.setText(disponible ? "Disponible" : "Indisponible");
 
-        // 4. Les trois actions rapides
+        // 6. ki yenzlou 3al 3 boutons ncheddou kol action wa7adha
         btnAppeler.setOnClickListener(v -> appeler());
         btnLocaliser.setOnClickListener(v -> localiser());
         btnDevis.setOnClickListener(v -> demanderDevis());
     }
 
-    // Ouvre le composeur telephonique avec le numero
+    // 7. n7ellou el telephone bel noumrou mte3ou
     private void appeler() {
         Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + telephone));
         lancer(intent, "Aucune application d'appel disponible pour composer ce numero");
     }
 
-    // Ouvre l'application de cartes sur les coordonnees GPS
+    // 8. n7ellou el map 3al position GPS mte3 el khabir
     private void localiser() {
         Uri uri = Uri.parse("geo:" + latitude + "," + longitude
                 + "?q=" + latitude + "," + longitude + "(" + Uri.encode(nom) + ")");
@@ -98,7 +99,7 @@ public class DetailActivity extends AppCompatActivity {
         lancer(intent, "Aucune application de cartes disponible pour afficher la position");
     }
 
-    // Ouvre la messagerie avec un message pre-rempli
+    // 9. n7ellou el email b message 7adher w yekhles b esm w la9ab kamel
     private void demanderDevis() {
         String sujet = "Demande de devis - " + specialite;
         String corps = "Bonjour,\n\n"
@@ -115,7 +116,7 @@ public class DetailActivity extends AppCompatActivity {
         lancer(intent, "Aucune application de messagerie disponible pour envoyer la demande");
     }
 
-
+    // 10. nverifiw ken fama app mawjouda 9bal ma n7ellou el Intent, w ken ma famech nwarriw Toast
     private void lancer(Intent intent, String messageErreur) {
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);

@@ -13,17 +13,17 @@ import androidx.appcompat.app.AppCompatActivity;
 public class DetailActivity extends AppCompatActivity {
 
     // Cles envoyees par MainActivity (remplacer XX par les initiales du groupe)
-    private static final String KEY_NOM = "XX_EXPERT_NOM";
-    private static final String KEY_SPECIALITE = "XX_EXPERT_SPECIALITE";
-    private static final String KEY_TARIF = "XX_EXPERT_TARIF";
-    private static final String KEY_TEL = "XX_EXPERT_TEL";
-    private static final String KEY_EMAIL = "XX_EXPERT_EMAIL";
-    private static final String KEY_LAT = "XX_EXPERT_LAT";
-    private static final String KEY_LNG = "XX_EXPERT_LNG";
-    private static final String KEY_DISPO = "XX_EXPERT_DISPO";
-    private static final String KEY_ICONE = "XX_EXPERT_ICONE";
-    private static final String KEY_POSITION = "XX_POSITION";
-    private static final String KEY_TOTAL = "XX_TOTAL";
+    private static final String KEY_NOM = "HB_EXPERT_NOM";
+    private static final String KEY_SPECIALITE = "HB_EXPERT_SPECIALITE";
+    private static final String KEY_TARIF = "HB_EXPERT_TARIF";
+    private static final String KEY_TEL = "HB_EXPERT_TEL";
+    private static final String KEY_EMAIL = "HB_EXPERT_EMAIL";
+    private static final String KEY_LAT = "HB_EXPERT_LAT";
+    private static final String KEY_LNG = "HB_EXPERT_LNG";
+    private static final String KEY_DISPO = "HB_EXPERT_DISPO";
+    private static final String KEY_ICONE = "HB_EXPERT_ICONE";
+    private static final String KEY_POSITION = "HB_POSITION";
+    private static final String KEY_TOTAL = "HB_TOTAL";
 
     private String nom;
     private String specialite;

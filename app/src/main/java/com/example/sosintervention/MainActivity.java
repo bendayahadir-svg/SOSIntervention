@@ -9,28 +9,30 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
+// Ecran lowel mta3 el annuaire elli yaffichi el liste wel filtre
 public class MainActivity extends AppCompatActivity {
 
-    private ArrayList<Expert> tousLesExperts = new ArrayList<>();  // liste complète
-    private ArrayList<Expert> listeAffichee = new ArrayList<>();   // liste affichée (filtrée)
-    private ExpertAdapter adapter;                                 // instance unique
+    private ArrayList<Expert> tousLesExperts = new ArrayList<>();  // Liste kemla fiha 12 experts
+    private ArrayList<Expert> listeAffichee = new ArrayList<>();   // Liste elli tet3aredh ba3d el filtre
+    private ExpertAdapter adapter;                                 // Adaptateur we7ed barka (man3awdouch nasn3ouh)
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Nchargiw 12 experts fel memoire w n7otouhom fel liste elli tet3aredh
         chargerExperts();
         listeAffichee.addAll(tousLesExperts);
 
         ListView lv = findViewById(R.id.listExperts);
         CheckBox cb = findViewById(R.id.cbDisponibles);
 
-        // L'adaptateur est créé une seule fois
+        // Nasn3ou el adaptateur marra wa7da barka fel onCreate
         adapter = new ExpertAdapter(this, listeAffichee);
         lv.setAdapter(adapter);
 
-        // Filtre : on modifie la liste puis on notifie l'adaptateur existant
+        // Filtre: ki tenzel 3al CheckBox nbaddlou listeAffichee w n9oulou lel adaptateur yrefreshi
         cb.setOnCheckedChangeListener((btn, coche) -> {
             listeAffichee.clear();
             for (Expert e : tousLesExperts) {
@@ -39,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
         });
 
-        // Clic sur une ligne : Intent explicite vers DetailActivity
+        // Ki tenzel 3la expert: nemchiw lel DetailActivity w nab3thou m3ana el ma3loumet lkol b prefixe HB_
         lv.setOnItemClickListener((parent, view, position, id) -> {
             Expert e = listeAffichee.get(position);
             Intent i = new Intent(MainActivity.this, DetailActivity.class);
@@ -52,13 +54,13 @@ public class MainActivity extends AppCompatActivity {
             i.putExtra("HB_EXPERT_LNG", e.getLongitude());
             i.putExtra("HB_EXPERT_DISPO", e.isEstDisponible());
             i.putExtra("HB_EXPERT_ICONE", e.getIconeResId());
-            i.putExtra("HB_POSITION", position + 1);        // rang dans la liste affichée
-            i.putExtra("HB_TOTAL", listeAffichee.size());   // nombre d'experts affichés
+            i.putExtra("HB_POSITION", position + 1);        // Tartib el expert fel liste elli tet3aredh
+            i.putExtra("HB_TOTAL", listeAffichee.size());   // 3dad el experts el ma3roudhin
             startActivity(i);
         });
     }
 
-    // Charge les 12 experts en mémoire
+    // Fonction t3abbi 12 experts mnaww3in (dispo w moch dispo)
     private void chargerExperts() {
         tousLesExperts.add(new Expert("Ali Ben Salah", "Plombier", 40, "+21620000001",
                 "ali.plomb@mail.tn", 36.8065, 10.1815, true, R.drawable.ic_plombier));
